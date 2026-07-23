@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Discworld Reading Tracker</title>
+
+  <meta name="theme-color" content="#15120f" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="main.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="title-row">
+        <div>
+          <h1>Discworld Tracker</h1>
+          <p class="subtitle">Tap a book to cycle: unread → reading → read. Your progress is saved in this browser on this device.</p>
+        </div>
+        <div class="title-actions">
+          <div class="badge" id="badge">🐢 0/41</div>
+          <div class="tools-menu" id="toolsMenu">
+            <button
+              class="icon-button"
+              id="toolsToggle"
+              type="button"
+              aria-label="Open tools menu"
+              aria-controls="toolsPanel"
+              aria-expanded="false"
+            >⚙</button>
+            <div class="tools-panel" id="toolsPanel" hidden>
+              <button id="exportBtn" type="button">Export progress</button>
+              <label class="button-label" for="importFile">Import progress</label>
+              <input id="importFile" type="file" accept="application/json,.json" />
+              <button id="resetBtn" class="danger" type="button">Reset progress</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-line">
+          <span id="progressText">0 books read</span>
+          <span id="percentText">0%</span>
+        </div>
+        <div class="progress" aria-hidden="true"><div id="progressBar"></div></div>
+      </div>
+
+      <div class="controls">
+        <div class="button-row" role="group" aria-label="Status filter">
+          <span class="group-label">Show</span>
+          <button id="showAll" class="active" type="button">All</button>
+          <button id="showUnread" type="button">Unread</button>
+          <button id="showReading" type="button">Reading</button>
+          <button id="showRead" type="button">Read</button>
+        </div>
+
+        <div class="view-row" aria-label="Layout and order options">
+          <span class="group-label">Layout</span>
+          <button id="listView" class="active" type="button">List</button>
+          <button id="overviewView" type="button">Overview</button>
+        </div>
+
+        <div class="view-row" aria-label="Sort order">
+          <span class="group-label">Order</span>
+          <button id="publicationView" class="active" type="button">Publication</button>
+          <button id="seriesView" type="button">Sub-series</button>
+        </div>
+
+      </div>
+    </header>
+
+    <main>
+      <section class="book-list" id="bookList" aria-label="Discworld novels"></section>
+      <div class="empty" id="empty">No books match that filter.</div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="main.js"></script>
+</body>
+</html>
